@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artikel - IPM Panawuan</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/dashboard-user.html" class="navbar-brand">
+                <img src="https://assets-global.website-files.com/61af270884f7f25d35b04979/61af270884f7f21deab049a2_Logo%20IPM%20-%20Ikatan%20Pelajar%20Muhammadiyah.png" alt="Logo IPM">
+                <span>IPM Panawuan</span>
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/dashboard-user.html">Dashboard</a></li>
+                <li><a href="/artikel.html">Artikel</a></li>
+                <li><a href="/kuis.html">Kuis</a></li>
+                <li><a href="/logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Artikel</h1>
+            <p>Kumpulan tulisan dan informasi terbaru.</p>
+        </div>
+    </header>
+
+    <main class="container" id="artikel-list">
+        <!-- Artikel akan dirender di sini oleh JavaScript -->
+    </main>
+
+    <script>
+        // Dummy data untuk artikel
+        const articles = [
+            { id: 1, title: 'Sejarah Ikatan Pelajar Muhammadiyah', snippet: 'IPM didirikan pada tanggal 18 Juli 1961. Organisasi ini merupakan salah satu organisasi otonom Muhammadiyah...' },
+            { id: 2, title: 'Peran Pelajar dalam Masyarakat', snippet: 'Sebagai agen perubahan, pelajar memiliki peran strategis dalam membangun peradaban bangsa...' },
+            { id: 3, title: 'Tips Belajar Efektif di Rumah', snippet: 'Di tengah pandemi, belajar dari rumah menjadi tantangan. Berikut adalah beberapa tips agar tetap produktif...' },
+        ];
+
+        const artikelList = document.getElementById('artikel-list');
+        artikelList.innerHTML = `
+            <div class="artikel-grid">
+                ${articles.map(article => `
+                    <div class="card">
+                        <h3>${article.title}</h3>
+                        <p>${article.snippet}</p>
+                        <a href="/detail-artikel.html?id=${article.id}" class="btn-baca">Baca Selengkapnya</a>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    </script>
+</body>
+</html>

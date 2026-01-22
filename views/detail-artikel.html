@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Artikel - IPM Panawuan</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/dashboard-user.html" class="navbar-brand">
+                <img src="https://assets-global.website-files.com/61af270884f7f25d35b04979/61af270884f7f21deab049a2_Logo%20IPM%20-%20Ikatan%20Pelajar%20Muhammadiyah.png" alt="Logo IPM">
+                <span>IPM Panawuan</span>
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/dashboard-user.html">Dashboard</a></li>
+                <li><a href="/artikel.html">Artikel</a></li>
+                <li><a href="/kuis.html">Kuis</a></li>
+                <li><a href="/logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container" id="artikel-detail">
+        <!-- Konten artikel akan dirender di sini -->
+    </main>
+
+    <script>
+        // Dummy data untuk detail artikel
+        const dummyArticle = {
+            id: 1,
+            title: 'Sejarah Ikatan Pelajar Muhammadiyah',
+            date: '22 Januari 2026',
+            content: `
+                <p>Ikatan Pelajar Muhammadiyah (IPM) adalah organisasi otonom Muhammadiyah yang merupakan gerakan Islam, dakwah amar ma'ruf nahi munkar di kalangan pelajar, berakidah Islam, dan bersumber pada Al-Qur'an dan As-Sunnah.</p>
+                <p>IPM didirikan pada tanggal 18 Juli 1961 di Surakarta. Pendirian IPM tidak lepas dari konteks historis kebangkitan kembali Muhammadiyah pasca-kemerdekaan dan kebutuhan akan wadah bagi pelajar Muhammadiyah untuk beraktivitas dan berorganisasi.</p>
+                <p>Tujuan IPM adalah "Terbentuknya pelajar Muslim yang berilmu, berakhlak mulia, dan terampil dalam rangka menegakkan dan menjunjung tinggi nilai-nilai ajaran Islam sehingga terwujud masyarakat Islam yang sebenar-benarnya."</p>
+                <p>Sejak awal berdirinya, IPM telah aktif dalam berbagai kegiatan, mulai dari pengajian, pelatihan kepemimpinan, hingga advokasi kebijakan pendidikan. IPM terus berupaya untuk menjadi garda terdepan dalam mencetak kader-kader persyarikatan, umat, dan bangsa.</p>
+            `
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const artikelDetail = document.getElementById('artikel-detail');
+            // Di aplikasi nyata, Anda akan mengambil ID dari URL dan fetch data
+            artikelDetail.innerHTML = `
+                <div class="artikel-content">
+                    <h1>${dummyArticle.title}</h1>
+                    <p class="artikel-meta">Dipublikasikan pada ${dummyArticle.date}</p>
+                    <div class="artikel-body">
+                        ${dummyArticle.content}
+                    </div>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
